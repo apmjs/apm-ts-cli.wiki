@@ -79,6 +79,8 @@ npm start
 
 执行`npm run cover`后会完成测试及覆盖率统计报告，可以查看http://127.0.0.1:8077/coverage/
 
+![Coverage](https://raw.githubusercontent.com/apmjs/apm-ts-cli/master/docs/img/coverage.png)
+
 ## 修改Demo
 
 首先运行`npm run watch`启动服务并监听文件改动实时部署，浏览器中打开http://127.0.0.1:8077/demo/?debug。
@@ -106,6 +108,7 @@ public set(title: string) {
 需要注意的是，因为修改了代码而未修改测试，测试和持续集成都将不会通过。
 
 # 设计与实现
+
 
 ## 需求分析与设计
 
