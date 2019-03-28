@@ -141,7 +141,29 @@ require(['hello-apm'], function(HelloModule) {
 
 ## 需求分析与设计
 
+- 针对功能需求，先尝试按功能分模块。
+- 对于复杂的场景（如交互多、事件多、分支多），也可以通过整理数据流图或流程图，确定模块。
+- 产出模块图，主要描述清楚模块间的关系以及接口。
+- 检查模块间的关系，是否有循环依赖、多重依赖，如果有需要通过设计模式消除，最常见的方式就是面向接口编程。
+- 检查整个包对外围的依赖，如果有，尽量以注入方式实现，避免直接依赖。
+
+如上述需求，可以分为以下模块实现：
+
 <img src="https://raw.githubusercontent.com/apmjs/apm-ts-cli/master/docs/img/uml.png" width="510"/>
+
+- View主要聚焦视图的展现，但不保存状态；View不依赖任何模块
+- Player负责管理状态，驱动View渲染，并且监听Service获取数据流；Player依赖IService接口与View
+- Service实现IService接口与IServiceSettable接口
+
+整个包的导出是Player与Service，外部模块使用时先创建Service，并通过IServiceSettable接口方法设置信息，再创建Player注入Service与渲染容器Container。
+
+```typescript
+// src/index.ts
+export { Player } from './player';
+export { Service } from './service';
+```
+
+这里Player仍然直接依赖了View，主要因为其调用了View的onClickIcon方法来绑定事件，如果有必要的话可以把事件的传递通过其他模式来实现，来消除Player与View的耦合（当然如果你打算这样做，那么你即将开始实现一套框架）。
 
 ## 运行环境
 
