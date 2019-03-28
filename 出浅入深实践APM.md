@@ -1,4 +1,4 @@
-## 简介
+# 简介
 
 > APM (AMD Package Manager) is a npm-based package manager for AMD.
 
@@ -6,15 +6,15 @@ APM是一种包管理的方式，APM发布时满足AMD及APMJS规范即可，而
 
 [APM-TS-CLI](https://github.com/apmjs/apm-ts-cli)是一个能够快速创建APM Package工程的cli工具，构建出的工程集成TS编译、测试、覆盖率、本地server等功能。
 
-## 快速实践
+# 快速实践
 
-### 安装cli
+## 安装cli
 
 ```bash
 sudo npm i apm-ts-cli -g
 ```
 
-### 创建项目
+## 创建项目
 
 在当前目录新建hello-apm目录，并以此目录创建工程，过程中的选择皆回车选择默认
 
@@ -29,7 +29,7 @@ npm install
 cd demo && apmjs install
 ```
 
-### 预览项目
+## 预览项目
 
 默认配置下，工程会包含一个简单的示例，现在让我们本地运行起这个示例。
 
@@ -45,7 +45,7 @@ npm start
 
 按照提示访问 http://127.0.0.1:8077/demo/?debug 即可预览demo
 
-### 目录结构
+## 目录结构
 
 以下是安装完成后，项目的主要目录结构
 ```
@@ -73,13 +73,13 @@ npm start
 
 ```
 
-### 文档与测试报告
+## 文档与测试报告
 
-执行`npm run doc`后会编译出文档，可以通过http://127.0.0.1:8077/docs/查看
+执行`npm run doc`后会编译出文档，可以查看http://127.0.0.1:8077/docs/
 
-执行`npm run cover`后会完成测试及覆盖率统计报告，可以通过http://127.0.0.1:8077/coverage/查看
+执行`npm run cover`后会完成测试及覆盖率统计报告，可以查看http://127.0.0.1:8077/coverage/
 
-### 修改Demo
+## 修改Demo
 
 首先运行`npm run watch`启动服务并监听文件改动实时部署，浏览器中打开http://127.0.0.1:8077/demo/?debug。
 
@@ -102,11 +102,7 @@ public set(title: string) {
 }
 ```
 
-## 规范与建议
-
-###
-
-## 编写一个APMJS包
+# 规范与建议
 
 
 
