@@ -75,7 +75,7 @@ npm start
 
 ## 文档与测试报告
 
-执行`npm run doc`后会编译出文档，可以查看http://127.0.0.1:8077/docs/
+执行`npm run doc`后会编译出文档，可以查看http://127.0.0.1:8077/docs/ [在线示例](https://ralltiir.github.io/ralltiir-skeleton-tombstone/)
 
 执行`npm run cover`后会完成测试及覆盖率统计报告，可以查看http://127.0.0.1:8077/coverage/
 
