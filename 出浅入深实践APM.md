@@ -141,6 +141,7 @@ require(['hello-apm'], function(HelloModule) {
 
 ## 需求分析与设计
 
+<img src="https://raw.githubusercontent.com/apmjs/apm-ts-cli/master/docs/img/coverage.png" width="510"/>
 
 
 ## 运行环境
