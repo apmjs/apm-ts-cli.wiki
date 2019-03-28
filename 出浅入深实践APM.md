@@ -191,7 +191,31 @@ export { Service } from './service';
 
 APM大部分情况不是独立运行的，所以要在运行时环境中解决好依赖于被依赖的问题，所以本小节以Hello-apm包的[本地运行](https://github.com/apmjs/apm-ts-cli/tree/master/project/gulp/demo)环境为例进行介绍。
 
+Demo页面可能会存在如下方式的依赖：
+- 始终依赖一个线上
 
+```
+// https://github.com/apmjs/apm-ts-cli/blob/master/project/gulp/demo/common.js
+
+if (/debug/.test(location.search)) {
+  localStorage.debug = 'app:*';
+}
+var debug = localStorage.debug;
+if (debug) {
+  console.log('启用debug模式，使用amd_modules中的模块');
+} else {
+  console.log('使用在线npm包，如果未发布到在线，apmjs install后，可以使用?debug参数进行本地包调试');
+}
+require.config({
+  baseUrl: debug ? 'amd_modules' : '//unpkg.zhimg.com',
+    paths: {
+        // 强制etpl在任何使用使用线上版本
+        "etpl": '//unpkg.zhimg.com/etpl'
+    },
+    waitSeconds: 30
+});
+
+```
 # 欢迎贡献
 
 APM-TS-CLI目前还有待完善，欢迎代码贡献，以下是TODO：
