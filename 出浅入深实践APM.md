@@ -134,4 +134,6 @@ public set(title: string) {
 APM-TS-CLI目前还有待完善，欢迎代码贡献，以下是TODO：
 
 * 增加webpack的持续集成
-* cli集成持续集成命令
+* cli集成持续集成命令（模块不关注构建工具）
+* jest替换mocha
+* e2e测试
