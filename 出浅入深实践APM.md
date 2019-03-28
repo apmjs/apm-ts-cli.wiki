@@ -155,7 +155,7 @@ require(['hello-apm'], function(HelloModule) {
 - Player负责管理状态，驱动View渲染，并且监听Service获取数据流；Player依赖IService接口与View
 - Service实现IService接口与IServiceSettable接口
 
-整个包的导出是Player与Service，外部模块使用时先创建Service，并通过IServiceSettable接口方法设置信息，再创建Player注入Service与渲染容器Container。
+整个包的[导出](https://github.com/apmjs/apm-ts-cli/blob/master/project/gulp/src/index.ts)是Player与Service，外部模块使用时先创建Service，并通过IServiceSettable接口方法设置信息，再创建Player注入Service与渲染容器Container。
 
 ```typescript
 // src/index.ts
