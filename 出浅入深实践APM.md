@@ -191,8 +191,18 @@ export { Service } from './service';
 
 APM大部分情况不是独立运行的，所以要在运行时环境中解决好依赖于被依赖的问题，所以本小节以Hello-apm包的[本地运行](https://github.com/apmjs/apm-ts-cli/tree/master/project/gulp/demo)环境为例进行介绍。
 
-Demo页面可能会存在如下方式的依赖：
-- 始终依赖一个线上
+页面可能会存在几种的依赖情形，需要不同的解决方案。
+
+- 始终依赖一个线上已发布包
+  - 解释：如依赖线上unpkg的包
+  - 方案：require.config options.paths指定线上unpkg服务路径，如//unpkg.zhimg.com/etpl
+- 始终依赖本地
+  - 解释：如内网包，通过apmjs安装后，存放于amd_modules目录
+  - 方案：设置baseUrl：amd_modules路径
+- 正常依赖线上，开启debug时依赖本地
+  - 解释：开发阶段希望依赖本地，部署到线上（如[github.io](https://ralltiir.github.io/ralltiir-skeleton-tombstone/demo/)）希望依赖线上unpkg的包
+
+以Hello-apm demo页面为例，相应的配置代码如下：
 
 ```
 // https://github.com/apmjs/apm-ts-cli/blob/master/project/gulp/demo/common.js
@@ -216,6 +226,16 @@ require.config({
 });
 
 ```
+
+通常还有一类常见场景，如当前开发的APM模块Hello-apm依赖另一个APM模块XXX，如果希望同时开发两个模块并在Hello-apm运行环境看效果，可以按如下步骤操作：
+
+- 在Hello-apm的运行环境（Demo）目录安装XXX，安装完成后位于amd_modules/XXX
+- 按照上述配置debug时，config baseUrl指向到线下amd_modules/目录
+- 进入XXX包的开发目录执行`sudo apmjs link`
+- 进入Hello-apm的运行环境（Demo）目录执行`apmjs link XXX`
+- 至此，完成amd_modules/XXX软链到XXX包的开发目录，可以一边开发XXX包，一边在Hello-apm环境看效果
+
+
 # 欢迎贡献
 
 APM-TS-CLI目前还有待完善，欢迎代码贡献，以下是TODO：
