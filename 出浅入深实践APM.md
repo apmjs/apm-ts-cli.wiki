@@ -115,4 +115,7 @@ public set(title: string) {
 
 # 欢迎贡献
 
+APM-TS-CLI目前还有待完善，欢迎代码贡献，以下是TODO：
 
+* 增加webpack的持续集成
+* cli集成持续集成命令
