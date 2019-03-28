@@ -73,6 +73,12 @@ npm start
 
 ```
 
+### 文档与测试报告
+
+执行`npm run doc`后会编译出文档，可以通过http://127.0.0.1:8077/docs/查看
+
+执行`npm run cover`后会完成测试及覆盖率统计报告，可以通过http://127.0.0.1:8077/coverage/查看
+
 ### 修改Demo
 
 首先运行`npm run watch`启动服务并监听文件改动实时部署，浏览器中打开http://127.0.0.1:8077/demo/?debug。
