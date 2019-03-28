@@ -105,10 +105,23 @@ public set(title: string) {
 ```
 保存后，刷新访问demo页面，会看到播放器标题都前置了[LIVE] 字样。
 
-需要注意的是，因为修改了代码而未修改测试，测试和持续集成都将不会通过。
+需要注意的是，因为修改了代码而未修改测试，原先的测试和持续集成都会失败。
+
+## 发布
+
+首先确保本地npm或apmjs的登录信息有效以及package.json中的包名称，关键信息正确。
+
+执行`npm version patch`新增一个三位版本号，执行此命令前会触发`npm run preversion`进行lint及cover检查，如果成功会增加版本号及tags。
+
+执行`npm publish`发布到外网，或`npm publish --registry=http://xxxx.xx.com`发布到内网。
+
+## 安装使用
+
+在支持amd_modules的模块（）安装你的模块
 
 # 设计与实现
 
+通过上述内容，我们熟悉了从编码到本地运行
 
 ## 需求分析与设计
 
