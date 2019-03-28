@@ -113,13 +113,29 @@ public set(title: string) {
 
 执行`npm version patch`新增一个三位版本号，执行此命令前会触发`npm run preversion`进行lint及cover检查，如果成功会增加版本号及tags。
 
-执行`npm publish`发布到外网，或`npm publish --registry=http://xxxx.xx.com`发布到内网。
+执行`npm publish`发布到外网，或如`npm publish --registry=http://registry.npm.baidu-int.com`发布到你的内网。
 
 ## 安装使用
 
-在支持amd_modules的模块（）安装你的模块
+在支持amd_modules的工程中安装你的模块
 
-# 设计与实现
+```bash
+# npm外网
+apmjs install --save hello-apm
+
+# 内网如
+apmjs install --save @baidu/hello-apm --registry=http://registry.npm.baidu-int.com
+```
+
+然后在工程中按照相应的模块规范引用，如amd方式
+```javascript
+require(['hello-apm'], function(HelloModule) {
+  var hello = new HelloModule.Hello();
+});
+
+```
+
+# 功能设计与实现
 
 通过上述内容，我们熟悉了从编码到本地运行
 
