@@ -187,7 +187,10 @@ export { Service } from './service';
 
 第二个问题在于外部创建可用的Service，需要用到IServiceSettable接口方法；但Service同时实现了IService接口，所以后者的接口方法可能会被滥用。解决这个问题可以通过工厂等设计模式来实现。
 
-## 运行环境
+## 运行环境与开发调试
+
+APM大部分情况不是独立运行的，所以要在运行时环境中解决好依赖于被依赖的问题，所以本小节以Hello-apm包的[本地运行](https://github.com/apmjs/apm-ts-cli/tree/master/project/gulp/demo)环境为例进行介绍。
+
 
 # 欢迎贡献
 
