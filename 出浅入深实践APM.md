@@ -73,8 +73,32 @@ npm start
 
 ```
 
+### 修改Demo
 
-## 原则与建议
+首先运行`npm run watch`启动服务并监听文件改动实时部署，浏览器中打开http://127.0.0.1:8077/demo/?debug。
+
+Demo包实现了一个简单的播放器，在demo页面中，初始化了三个播放器实例并置于页面中，并且定义了一个播放源。
+每个播放器可以单独控制播放状态，但是三个播放器所使用的播放源是相同的。
+页面的底部的文本框可以改变播放源的信息，当播放源信息改变后，播放器标题会联动变化。
+
+
+首先修改src/assert/player.etpl，顶部追加一个div：
+```
+<div class='bd-play-test'>Header</div>
+```
+保存后，刷新访问demo页面，会看到生效的变化：三个播放器上方都增加了Header。
+
+然后我们修改实现播放源的service.ts，修改其set方法如下：
+```
+public set(title: string) {
+   
+   this.title = `[Live] ${title}`;
+}
+```
+
+## 规范与建议
+
+###
 
 ## 编写一个APMJS包
 
