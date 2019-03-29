@@ -96,7 +96,7 @@ Demo包实现了一个简单的播放器，在demo页面中，初始化了三个
 ```
 保存后，刷新访问demo页面，会看到生效的变化：三个播放器上方都增加了Header。
 
-然后我们修改实现播放源的service.ts，修改其set方法如下：
+然后我们修改提供播放源信息的提供者service.ts，修改其set方法如下：
 ```
 public set(title: string) {
    
@@ -152,8 +152,8 @@ require(['hello-apm'], function(HelloModule) {
 <img src="https://raw.githubusercontent.com/apmjs/apm-ts-cli/master/docs/img/uml.png" width="510"/>
 
 - View主要聚焦视图的展现，但不保存状态；View不依赖任何模块
-- Player负责管理状态，驱动View渲染，并且监听Service获取数据流；Player依赖IService接口与View
-- Service实现IService接口与IServiceSettable接口
+- Service提供播放需要的信息；Service实现IService接口与IServiceSettable接口，前者定义了获取播放信息的接口，后者定义了初始化信息的接口
+- Player负责管理状态，驱动View渲染，并且通过调用IService接口，通过回调获取数据流；Player依赖IService接口与View
 
 整个包的[导出](https://github.com/apmjs/apm-ts-cli/blob/master/project/gulp/src/index.ts)是Player与Service，外部模块使用时先创建Service，并通过IServiceSettable接口方法设置信息，再创建Player注入Service与渲染容器Container。
 
